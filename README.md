@@ -41,6 +41,8 @@ open build/jiantieban.app
 
 密钥功能由 [jt](https://github.com/catoncat/jt) 提供：真值只保存在 jt 的 vault 里，jiantieban 调用 jt 的命令完成标记、列出、贴明文、改名和删除，从不执行 `jt sync`。App 默认调用 `~/.local/bin/jt`，可用环境变量 `JT_BIN` 指定。
 
+从 0.3.2 起，标记为密钥和粘贴为密钥都会在首次写入时带上「剪贴板自动收录 · 用途待确认」。首次确认用途后用 `jt describe <引用> "项目和用途"` 补齐。使用 jt 0.4.0 前请先升级剪贴板应用。
+
 没装 jt 时剪贴板功能完全正常，只是密钥功能不可用。
 
 ## Agent Skill

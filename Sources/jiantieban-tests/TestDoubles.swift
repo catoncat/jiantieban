@@ -179,7 +179,8 @@ final class FakeJT {
         esc() { sed 's/\\\\/\\\\\\\\/g; s/"/\\\\"/g'; }
         ts() { if [ -f "$1" ]; then printf '"%s"' "$(cat "$1")"; else printf null; fi; }
         case "$1" in
-          add) value="$(cat)"
+          add) [ "$3" = "--description" ] && [ "$4" = "剪贴板自动收录 · 用途待确认" ] || exit 2
+               value="$(cat)"
                if name_taken "$2"; then echo "name already exists: $2" >&2; exit 1; fi
                n=$(( $(cat "$dir/.n" 2>/dev/null || echo 0) + 1 )); echo "$n" > "$dir/.n"
                r="$dir/r$n"; mkdir "$r"; t=$(tick)

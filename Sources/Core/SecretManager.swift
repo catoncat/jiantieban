@@ -227,7 +227,7 @@ private final class JTSecretClient: Sendable {
     }
 
     func add(name: String, value: String) throws -> String {
-        let output = try run(["add", name], stdin: Data(value.utf8))
+        let output = try run(["add", name, "--description", "剪贴板自动收录 · 用途待确认"], stdin: Data(value.utf8))
         guard let reference = output.split(whereSeparator: \.isNewline).last(where: { $0.hasPrefix("jt://secret/") || $0.contains(" jt://secret/") })?.split(separator: " ").last,
               reference.hasPrefix("jt://secret/") else {
             throw JTClientError.invalidOutput
